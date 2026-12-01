@@ -5,7 +5,9 @@ import {
   formatDate,
   loadTeamData,
   planUrl,
+  isPlayoff,
   recordFrom,
+  recordText,
   todayISO,
   type PlayerStats,
   type ScheduleEvent,
@@ -44,6 +46,12 @@ export function Team({ tab: initialTab = 'schedule' }: { tab?: Tab }) {
         <div className="record-sub">
           Runs scored {rec.runsFor} · Runs allowed {rec.runsAgainst}
         </div>
+        {data.schedule.some(isPlayoff) && (
+          <div className="record-sub">
+            Regular season {recordText(recordFrom(data.schedule.filter((e) => !isPlayoff(e))))} · Playoffs{' '}
+            {recordText(recordFrom(data.schedule.filter(isPlayoff)))}
+          </div>
+        )}
       </div>
       <div className="tabs" role="tablist">
         {(
@@ -73,8 +81,8 @@ export function Team({ tab: initialTab = 'schedule' }: { tab?: Tab }) {
 
 function Schedule({ events }: { events: ScheduleEvent[] }) {
   const today = todayISO();
-  const [showPast, setShowPast] = useState(false);
   const upcoming = events.filter((e) => e.date >= today);
+  const [showPast, setShowPast] = useState(upcoming.length === 0);
   const past = events.filter((e) => e.date < today).reverse();
   const nextGame = upcoming.find((e) => e.type === 'Game');
   const list = showPast ? past : upcoming;
@@ -95,7 +103,7 @@ function Schedule({ events }: { events: ScheduleEvent[] }) {
           const win = e.result.startsWith('W');
           const loss = e.result.startsWith('L');
           return (
-            <li key={e.date + e.type} className={`sched-row ${e.type === 'Game' ? 'sched-game' : ''} ${isNext ? 'sched-next' : ''}`}>
+            <li key={e.date + e.type + e.opponent} className={`sched-row ${e.type === 'Game' ? 'sched-game' : ''} ${isNext ? 'sched-next' : ''}`}>
               <div className="sched-date">
                 <span className="sched-dow">{formatDate(e.date, { weekday: 'short' })}</span>
                 <span className="sched-day">{formatDate(e.date, { day: 'numeric' })}</span>
@@ -103,6 +111,7 @@ function Schedule({ events }: { events: ScheduleEvent[] }) {
               </div>
               <div className="sched-main">
                 {isNext && <span className="next-pill">Next game</span>}
+                {e.note && <span className="note-pill">{e.note}</span>}
                 <div className="sched-title">
                   {e.type === 'Game' ? `${e.homeAway === 'away' ? '@' : 'vs'} ${e.opponent}` : 'Practice'}
                 </div>
@@ -121,7 +130,7 @@ function Schedule({ events }: { events: ScheduleEvent[] }) {
             </li>
           );
         })}
-        {!list.length && <li className="muted">Nothing here yet.</li>}
+        {!list.length && <li className="muted">{showPast ? 'Nothing here yet.' : "That's the season — see Results & past."}</li>}
       </ul>
     </div>
   );

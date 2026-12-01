@@ -61,6 +61,7 @@ export interface ScheduleEvent {
   location: string;
   result: string; // "W 7-2" / "L 8-10" / ""
   plan: string; // practice-plan PDF file name
+  note: string; // e.g. "Playoffs · Semifinal"
 }
 
 export function parseSchedule(text: string): ScheduleEvent[] {
@@ -79,6 +80,7 @@ export function parseSchedule(text: string): ScheduleEvent[] {
       location: col(r, 'location'),
       result: col(r, 'result').toUpperCase(),
       plan: col(r, 'plan'),
+      note: col(r, 'note'),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -90,6 +92,8 @@ export interface TeamRecord {
   runsFor: number;
   runsAgainst: number;
 }
+
+export const isPlayoff = (e: ScheduleEvent) => /playoff|semi|final|championship/i.test(e.note);
 
 export function recordFrom(events: ScheduleEvent[]): TeamRecord {
   const rec: TeamRecord = { wins: 0, losses: 0, ties: 0, runsFor: 0, runsAgainst: 0 };
@@ -105,6 +109,8 @@ export function recordFrom(events: ScheduleEvent[]): TeamRecord {
   }
   return rec;
 }
+
+export const recordText = (r: TeamRecord) => `${r.wins}–${r.losses}${r.ties ? `–${r.ties}` : ''}`;
 
 export const todayISO = () => {
   const d = new Date();

@@ -1,8 +1,8 @@
 import { TopBar } from '../components/Layout/TopBar';
 import { LESSONS } from '../data/lessons';
 import { go } from '../router';
-import { THIS_WEEK } from '../data/lineups';
-import { recordFrom } from '../data/team';
+import { SEASON_WRAP, THIS_WEEK } from '../data/lineups';
+import { recordFrom, recordText } from '../data/team';
 import { useTeamData } from './Team';
 import { BALL_BASE_BACKUP, PRINCIPLES } from '../baseball/teachingRules';
 
@@ -12,18 +12,30 @@ export function Home() {
   return (
     <div className="page">
       <TopBar />
-      <div className="game-card" aria-label="Next game">
-        <div className="game-kicker">This week's lineup is for</div>
-        <div className="game-vs">
-          Cubs <span>vs</span> {THIS_WEEK.game.opponent}
-        </div>
-        <div className="game-meta">{THIS_WEEK.game.when}</div>
-        <div className="game-meta">📍 {THIS_WEEK.game.where}</div>
-        <div className="game-updated">Lineup updated {THIS_WEEK.updated}</div>
+      <div className="game-card" aria-label={SEASON_WRAP ? 'Season wrap-up' : 'Next game'}>
+        {SEASON_WRAP ? (
+          <>
+            <div className="game-kicker">That's a wrap!</div>
+            <div className="game-vs">{SEASON_WRAP.title}</div>
+            {SEASON_WRAP.lines.map((l) => (
+              <div key={l} className="game-meta">
+                {l}
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            <div className="game-kicker">This week's lineup is for</div>
+            <div className="game-vs">
+              Cubs <span>vs</span> {THIS_WEEK.game.opponent}
+            </div>
+            <div className="game-meta">{THIS_WEEK.game.when}</div>
+            <div className="game-meta">📍 {THIS_WEEK.game.where}</div>
+            <div className="game-updated">Lineup updated {THIS_WEEK.updated}</div>
+          </>
+        )}
         <button className="team-link" onClick={() => go('/team')}>
-          <span className="team-rec">
-            {rec.wins}–{rec.losses}
-          </span>
+          <span className="team-rec">{recordText(rec)}</span>
           <span>Schedule · Stats · Plans</span>
           <span aria-hidden>›</span>
         </button>

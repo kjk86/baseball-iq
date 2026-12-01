@@ -396,6 +396,7 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 .sched-main { min-width: 0; }
 .sched-title { font: 800 19px/1.15 var(--display); letter-spacing: .02em; }
 .sched-meta { color: var(--muted); font-size: 13px; font-weight: 600; }
+.note-pill { display: inline-block; background: var(--ink); color: #fff; font: 800 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; margin: 0 4px 3px 0; }
 .next-pill { display: inline-block; background: var(--gold); color: var(--ink); font: 800 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; margin-bottom: 3px; }
 .plan-link { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; }
 .sched-result { font: 800 18px/1 var(--display); font-variant-numeric: tabular-nums; }

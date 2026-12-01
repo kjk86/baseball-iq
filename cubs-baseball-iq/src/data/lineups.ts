@@ -20,6 +20,19 @@ export interface DefensiveLineup {
  * they're not at the game. Nicknames like "Leo" work.
  * (Coaches can also paste this same table into Coach Mode ⚙.)
  */
+/**
+ * Season's over? Set this and the home page shows a wrap-up card instead of
+ * "This week's lineup". Set it back to null when a new season starts.
+ */
+export const SEASON_WRAP: { title: string; lines: string[] } | null = {
+  title: 'Fall 2026 · League runner-up 🥈',
+  lines: [
+    'Won the semifinal vs the Braves 21–6',
+    'Lost the championship to the Dodgers 18–9',
+    'Great season, Cubs!',
+  ],
+};
+
 export const THIS_WEEK = {
   /** Shown at the top of the app. Update these with the table each week. */
   game: {
